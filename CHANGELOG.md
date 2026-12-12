@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0 - 2026-12-12
+
+- Renamed the project to tandem-pack (repo, banner, README, scripts).
+- New skill: `manager`, the manager agent's operating loop (small work inline, sub-agents for big work, dispatch brief template, escalation rules).
+- `docs/SETUP.md`: step-by-step setup with Drive folder layout and troubleshooting.
+- Startup prompts now load `manager` (manager chat) and `duet-budget` (Duet agent).
+
 ## v0.2.0 - 2026-12-12
 
 - Banner, architecture diagram and sample screenshots (`images/`).

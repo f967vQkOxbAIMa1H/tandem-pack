@@ -13,7 +13,7 @@ ask() { # ask VAR "Question" "default"
   printf -v "$1" '%s' "${reply:-$3}"
 }
 
-echo "tandem-kit setup. Press Enter to keep the default in brackets."
+echo "tandem-pack setup. Press Enter to keep the default in brackets."
 ask USER_NAME      "Your first name"                            "Alex"
 ask DUET_NAME      "Name for your Duet agent (phone/cloud)"     "Scout"
 ask MANAGER_NAME   "Name for your manager agent (Claude chat)"  "Foreman"

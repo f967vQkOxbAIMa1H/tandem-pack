@@ -1,4 +1,4 @@
-# tandem-kit - YouTube video outline (draft)
+# tandem-pack - YouTube video outline (draft)
 
 Working title: "I run two Claude agents as a team (and you can too)"
 Target length: 8-12 minutes. Record on the desktop + phone screen capture.

@@ -1,6 +1,6 @@
-# tandem-kit
+# tandem-pack
 
-![tandem-kit banner](images/banner.png)
+![tandem-pack banner](images/banner.png)
 
 Run Claude Duet and a regular Claude chat agent as a two-agent team that shares memory through one Google Drive file.
 
@@ -25,7 +25,7 @@ One agent lives on your phone and in the cloud (Duet): it runs your morning brie
 ## Quick start
 
 1. Clone the repo and run `./scripts/personalize.sh`. It asks for your names and Drive folder, fills in the `{{PLACEHOLDERS}}`, and writes ready-to-upload `.skill` files plus filled-in templates to `build/` (nothing else is changed).
-2. Upload the `.skill` files from `build/skills/` (see Install below). Start with `bridge`, `continuity-log` and `session-meter`.
+2. Upload the `.skill` files from `build/skills/` (see Install below). Start with `manager`, `duet-budget`, `bridge`, `continuity-log` and `session-meter`.
 3. Create a Drive folder. Upload `build/templates/BRIDGE.md` into a `_state` subfolder, and `MANAGER_LOG.md` and `DUET_LOG.md` into the main folder. Keep them as plain `.md`, not Google Docs.
 4. Paste the manager startup prompt from `templates/STARTUP_PROMPTS.md` into a new chat. Paste the Duet rule block into your Duet agent's rules/settings.
 5. Ask each agent to read the bridge and report back. You are done when both find the same single copy.
@@ -44,6 +44,7 @@ Sample content: names and details are made up.
 
 | Skill | What it does | Status |
 |---|---|---|
+| manager | Manager-agent operating loop: do small work, dispatch sub-agents for big work, report back | Available |
 | bridge | Shared handoff file protocol | Available |
 | continuity-log | Per-agent log, versioning, archive | Available |
 | session-meter | Estimates chat length, says when to hand off | Available |
@@ -63,7 +64,9 @@ Each `.skill` file is a zip with one folder, `<skill>/SKILL.md`. `personalize.sh
 
 Run `./scripts/scrub-check.sh`. It flags emails, Drive ids, Claude ids, IPs, phone numbers, tokens and home paths. Put your own words (name, school, server names) in `scripts/scrub-words.txt`, one per line; that file is git-ignored.
 
-Status: v0.1 - early, feedback welcome.
+Full walkthrough with folder layout and troubleshooting: [docs/SETUP.md](docs/SETUP.md).
+
+Status: v0.3 - early, feedback welcome.
 
 ## FAQ
 
