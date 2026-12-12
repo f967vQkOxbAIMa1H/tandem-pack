@@ -1,5 +1,7 @@
 # tandem-kit
 
+![tandem-kit banner](images/banner.png)
+
 Run Claude Duet and a regular Claude chat agent as a two-agent team that shares memory through one Google Drive file.
 
 One agent lives on your phone and in the cloud (Duet): it runs your morning brief, check-ins and errands. The other is a "manager" you open in Claude chat when there is real work to do: builds, long research, bulk edits. They never talk to each other directly. They share state through a single bridge file and one continuity log each, so a fresh session on either side can pick up where the last one stopped.
@@ -14,15 +16,7 @@ One agent lives on your phone and in the cloud (Duet): it runs your morning brie
 
 ## How it works
 
-```mermaid
-flowchart LR
-    D["Duet agent"] <-->|reads and writes| B[("BRIDGE.md in Drive")]
-    M["Manager chat agent"] <-->|reads and writes| B
-    D -->|owns| DL["DUET_LOG.md"]
-    M -->|owns| ML["MANAGER_LOG.md"]
-    D -.reads newest note.-> ML
-    M -.reads newest note.-> DL
-```
+![How the two agents share files](images/diagram.png)
 
 - **Bridge:** one file with a "Requests for" section per agent and a one-line status log.
 - **Continuity logs:** each agent writes only its own. Each reads the other's newest session note at startup.
@@ -30,10 +24,21 @@ flowchart LR
 
 ## Quick start
 
-1. Install the skills (see Install below). Start with `bridge`, `continuity-log` and `session-meter`.
-2. Create a Drive folder. Copy `templates/BRIDGE.md` into a `_state` subfolder, and `templates/MANAGER_LOG.md` and `templates/DUET_LOG.md` into the main folder. Replace the `{{PLACEHOLDERS}}`.
-3. Paste the manager startup prompt from `templates/STARTUP_PROMPTS.md` into a new chat. Paste the Duet rule block into your Duet agent's rules/settings.
-4. Ask each agent to read the bridge and report back. You are done when both find the same single copy.
+1. Clone the repo and run `./scripts/personalize.sh`. It asks for your names and Drive folder, fills in the `{{PLACEHOLDERS}}`, and writes ready-to-upload `.skill` files plus filled-in templates to `build/` (nothing else is changed).
+2. Upload the `.skill` files from `build/skills/` (see Install below). Start with `bridge`, `continuity-log` and `session-meter`.
+3. Create a Drive folder. Upload `build/templates/BRIDGE.md` into a `_state` subfolder, and `MANAGER_LOG.md` and `DUET_LOG.md` into the main folder. Keep them as plain `.md`, not Google Docs.
+4. Paste the manager startup prompt from `templates/STARTUP_PROMPTS.md` into a new chat. Paste the Duet rule block into your Duet agent's rules/settings.
+5. Ask each agent to read the bridge and report back. You are done when both find the same single copy.
+
+## Screenshots
+
+Sample content: names and details are made up.
+
+<p align="center"><img src="images/morning-brief.png" width="360" alt="Duet morning brief"></p>
+
+![Bridge file mid-handoff](images/bridge-handoff.png)
+
+![personalize.sh and scrub-check.sh](images/setup-run.png)
 
 ## Skills
 
@@ -49,10 +54,14 @@ flowchart LR
 
 ### Install
 
-- Download the `.skill` files from `dist/` and add them as skills in your Claude account (in the skills section of settings), or
-- copy the folders in `skills/` into wherever your setup keeps skills.
+- Run `./scripts/personalize.sh`, then add the `.skill` files from `build/skills/` as skills in your Claude account (in the skills section of settings), or
+- copy the folders in `skills/` into wherever your setup keeps skills and fill in the `{{PLACEHOLDERS}}` by hand.
 
-Each `.skill` file is a zip with one folder, `<skill>/SKILL.md`.
+Each `.skill` file is a zip with one folder, `<skill>/SKILL.md`. `personalize.sh` builds them with your names already filled in.
+
+### Before you publish a fork
+
+Run `./scripts/scrub-check.sh`. It flags emails, Drive ids, Claude ids, IPs, phone numbers, tokens and home paths. Put your own words (name, school, server names) in `scripts/scrub-words.txt`, one per line; that file is git-ignored.
 
 Status: v0.1 - early, feedback welcome.
 
