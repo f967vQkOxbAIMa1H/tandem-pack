@@ -20,6 +20,10 @@ One agent lives on your phone and in the cloud (Duet): it runs your morning brie
 
 - **Bridge:** one file with a "Requests for" section per agent and a one-line status log.
 - **Continuity logs:** each agent writes only its own. Each reads the other's newest session note at startup.
+- **Claims with expiry:** each request can carry `owner | claimed | expires`, so two agents never grab the same job and a stalled claim frees itself.
+- **Append-only status log:** old lines are never rewritten.
+- **Handoff standard:** every log has a "What we tried / rejected" section, and `scripts/validate-handoff.sh` checks sections, length and version number before the old log is archived.
+- **Short startup:** `scripts/startup-brief.sh` prints only the open requests and the newest few status lines.
 - **Cheap:** agents read short sections, not whole files. If nothing changed, nobody writes or messages.
 
 ## Quick start
@@ -50,7 +54,7 @@ Sample content: names and details are made up.
 | session-meter | Estimates chat length, says when to hand off | Available |
 | duet-budget | Usage rules for Duet runs and routines | Available |
 | routine-auditor | Finds duplicate or costly routines | Available |
-| retire | One-command handoff to a fresh manager chat | Available |
+| retire | One-command handoff to a fresh manager chat, with a validator check before archiving | Available |
 | desktop-status (Linux) | Writes a machine status file Duet can read | Coming soon |
 
 ### Install
@@ -66,7 +70,7 @@ Run `./scripts/scrub-check.sh`. It flags emails, Drive ids, Claude ids, IPs, pho
 
 Full walkthrough with folder layout and troubleshooting: [docs/SETUP.md](docs/SETUP.md).
 
-Status: v0.3 - early, feedback welcome.
+Status: v0.4 - early, feedback welcome.
 
 ## FAQ
 

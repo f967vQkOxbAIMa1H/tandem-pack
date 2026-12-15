@@ -23,6 +23,7 @@ Answer the questions or press Enter for the defaults. The script only writes to 
 - `build/skills/*.skill`: one file per skill, ready to upload
 - `build/skills/<name>/SKILL.md`: the same skills as readable text
 - `build/templates/`: bridge, both logs and the startup prompts with your names filled in
+- `build/scripts/`: `validate-handoff.sh` and `startup-brief.sh` (optional; the skills also say how to do each check by hand)
 
 ## 3. Make the Drive folders
 ```
@@ -47,7 +48,12 @@ Open a new regular Claude chat and paste the manager startup prompt from `build/
 ## 7. Try a handoff
 Tell the Duet agent: "Ask the manager to write me a one-paragraph summary of how this setup works." It should queue the request in the bridge. Open the manager chat and say "check the bridge". It should do the work and add a status line. On its next run, the Duet agent sees the status line.
 
+## 8. Optional: the helper scripts
+If your agent can run a shell, give it `build/scripts/`. `startup-brief.sh <bridge file> <agent name> 5` prints only the requests that agent can pick up (unclaimed or expired) and the newest 5 status lines. `validate-handoff.sh <new log> <old log>` runs before an old log is archived and checks the required sections, a minimum length and that the version number went up by one. Both are plain POSIX `sh`.
+
 ## Troubleshooting
+- **A request nobody picks up:** check its `owner` and `expires` fields. A live claim blocks the other agent until the expiry time; clear it by hand (set owner back to `-`) if the claiming agent is gone.
+- **Validator fails:** read the FAIL lines. Usual causes are a missing "What we tried / rejected" heading or a version number that was not bumped.
 - **Two copies of the bridge or a log:** an update was interrupted between steps. Keep the newer one and move the older one to `Archive/`.
 - **The connector can't trash the old copy:** many Drive connectors can only change files they created. The skills fall back to moving it into `Archive/`.
 - **The Duet agent uses too much:** cut check-ins (see `duet-budget`) or run `routine-auditor`.

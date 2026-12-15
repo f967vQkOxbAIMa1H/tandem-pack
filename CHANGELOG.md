@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.0 - 2026-12-14
+
+- Bridge: requests can carry claims, `owner: <agent> | claimed: <time> | expires: <time>`. An agent picks up only unclaimed or expired requests. The status log is append-only (new `Claims` section in the `bridge` skill; `manager` and `duet-budget` updated to match).
+- Handoff standard: log templates and the `continuity-log` skill gain a "What we tried / rejected" section. `retire` and `session-meter` run `scripts/validate-handoff.sh` (required sections, minimum length, version incremented) before archiving the old log.
+- Short startup: new `scripts/startup-brief.sh` prints only open requests and the newest N status lines. `personalize.sh` copies both scripts to `build/scripts/`.
+- Startup prompts: anti-shadowing rule, always use the retire/session-meter skills, never a freeform handoff.
+- Inspired by angwdev/project-handoff (handoff quality checks) and REMvisual/claude-handoff (compact restore at startup).
+- Note: no `dist/` packages exist (they are git-ignored); `personalize.sh` builds the `.skill` files.
+
 ## v0.3.0 - 2026-12-12
 
 - Renamed the project to tandem-pack (repo, banner, README, scripts).

@@ -35,8 +35,9 @@ for v in "$USER_NAME" "$DUET_NAME" "$MANAGER_NAME" "$DRIVE_FOLDER" "$QUIET_HOURS
 done
 
 rm -rf "$BUILD"
-mkdir -p "$BUILD/skills" "$BUILD/templates"
+mkdir -p "$BUILD/skills" "$BUILD/templates" "$BUILD/scripts"
 cp -R "$ROOT/skills/." "$BUILD/skills/"
+cp "$ROOT/scripts/validate-handoff.sh" "$ROOT/scripts/startup-brief.sh" "$BUILD/scripts/"
 cp -R "$ROOT/templates/." "$BUILD/templates/"
 
 # {{AGENT_NAME}} and {{LOG_TITLE}} stay as they are: they differ per agent,
@@ -84,3 +85,4 @@ echo
 echo "Done. Upload these to Claude (Settings, Skills section):"
 (cd "$ROOT" && ls -1 build/skills/*.skill | sed 's/^/  /')
 echo "Templates for Drive are in build/templates/"
+echo "Helper scripts (validate-handoff.sh, startup-brief.sh) are in build/scripts/"
