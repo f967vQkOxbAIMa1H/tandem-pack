@@ -6,7 +6,11 @@ Run Claude Duet and a regular Claude chat agent as a two-agent team that shares 
 
 One agent lives on your phone and in the cloud (Duet): it runs your morning brief, check-ins and errands. The other is a "manager" you open in Claude chat when there is real work to do: builds, long research, bulk edits. They never talk to each other directly. They share state through a single bridge file and one continuity log each, so a fresh session on either side can pick up where the last one stopped.
 
-<!-- TODO: demo GIF (30 seconds: request queued by Duet, picked up by the manager) -->
+<p align="center">
+  <img src="assets/tandem-signal.gif" alt="tandem-pack demo: a request moves through the shared bridge file between the two agents" width="720">
+  <br>
+  <a href="assets/tandem-signal.mp4">Watch the full-quality MP4</a>
+</p>
 
 ## The problem
 
