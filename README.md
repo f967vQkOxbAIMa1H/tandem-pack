@@ -38,6 +38,8 @@ One agent lives on your phone and in the cloud (Duet): it runs your morning brie
 4. Paste the manager startup prompt from `templates/STARTUP_PROMPTS.md` into a new chat. Paste the Duet rule block into your Duet agent's rules/settings.
 5. Ask each agent to read the bridge and report back. You are done when both find the same single copy.
 
+Another way is to paste the GitHub link into the Claude chat and talk through it with him. Simply state that you would like Claude to use the link and read the repository, then implement it into your Claude. Work through setting it up with Claude's help, and tell it to ask any questions about the process. I personally feel this the most stress-free way to apply it, and talking through it with Claude gives you a better understanding of the way it works.
+
 ## Screenshots
 
 Sample content: names and details are made up.
